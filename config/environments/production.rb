@@ -81,7 +81,11 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = false
 
   # Configure active record session store.
-  config.session_store :active_record_store
+  if ENV['USE_COOKIE_STORE']
+    config.session_store :cookie_store
+  else
+    config.session_store :active_record_store
+  end
 
   config.action_mailer.default_url_options = {
     protocol: 'https',
